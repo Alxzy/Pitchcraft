@@ -2,7 +2,7 @@
 
 Anna App 原型：把主题、受众、用途、页数和补充材料交给 Anna AI，生成可逐页修改的演示初稿，使用 PptxGenJS 导出带文本框的 PPTX。目标用户是制作工作汇报、项目介绍和课程分享初稿的人。
 
-**当前状态：未发布，尚未完成验收。** Anna staging 工作草稿已上传（`Pitchcraft` / `pitchcraft`，developer handle `@alxzy`，app id 323，草稿修订 1）；实际模型、沙箱下载、PowerPoint 打开及公开入口尚未验证。这些是草稿信息，不是已发布信息。
+**当前状态：未发布，尚未完成验收。** Anna staging 工作草稿已上传（`Pitchcraft` / `pitchcraft`，developer handle `@alxzy`，app id 323，草稿修订 1），已创建不可变版本 0.1.0（id 869），状态仍是 draft。普通 Install 曾返回“App has no published version available”；草稿安装入口、实际模型、沙箱下载、PowerPoint 打开及公开入口尚未验证。这些是草稿信息，不是已发布信息。
 
 ## 开发
 
@@ -12,7 +12,7 @@ Anna App 原型：把主题、受众、用途、页数和补充材料交给 Anna
 
 ## 部署
 
-先在 staging Developer 页面开通开发者权限。运行 `anna-app apps push --no-bundled-executas --account https://staging.anna.partners` 上传工作草稿；按照平台流程验证草稿、cut 版本、提交审核，批准后发布并确认 `PUBLISHED`。工作草稿已上传；其余步骤截至目前均未完成。参考 [官方 App 文档](https://github.com/Anna-Partners/anna-developer-docs/blob/main/docs/apps/app-intro.md)。
+先在 staging Developer 页面开通开发者权限。运行 `anna-app apps push --no-bundled-executas --account https://staging.anna.partners` 上传工作草稿；按照平台流程验证草稿、cut 版本、提交审核，批准后发布并确认 `PUBLISHED`。工作草稿已上传且 0.1.0 已 cut；草稿测试、审核及发布尚未完成。参考 [官方 App 文档](https://github.com/Anna-Partners/anna-developer-docs/blob/main/docs/apps/app-intro.md)。
 
 ## 额度与测试记录
 
