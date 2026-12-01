@@ -10,5 +10,8 @@
   "scripts": {
     "build": "esbuild src.js --bundle --format=esm --target=es2022 --external:/static/anna-apps/_sdk/latest/index.js --outfile=bundle/app.js",
     "test": "node test/build-test.mjs && node test/test.mjs && python test/check-pptx.py"
+  },
+  "overrides": {
+    "image-size": "^2.3.0"
   }
 }
