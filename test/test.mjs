@@ -8,8 +8,8 @@ globalThis.__anna={llm:{complete:async()=>{calls++;if(fail)throw new Error('Open
 await import('./app-test.mjs');
 const $=id=>document.getElementById(id);const submit=()=> $('form').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
 submit();assert.match($('status').textContent,/请输入/);assert.equal(calls,0);
-$('topic').value='测试主题';submit();await new Promise(r=>setTimeout(r,20));assert.equal(calls,1);assert.equal(document.querySelectorAll('.slide').length,6);
-const title=document.querySelector('.slide input');title.value='编辑后的标题';title.dispatchEvent(new dom.window.Event('input'));const body=document.querySelector('.slide textarea');body.value='编辑后的要点';body.dispatchEvent(new dom.window.Event('input'));
-fail=true;submit();await new Promise(r=>setTimeout(r,20));assert.equal(calls,2);assert.match($('status').textContent,/默认模型不可用/);assert.equal(document.querySelector('.slide input').value,'编辑后的标题');
+$('topic').value='测试主题';submit();await new Promise(r=>setTimeout(r,20));assert.equal(calls,1);assert.equal(document.querySelectorAll('.nav-item').length,6);assert.equal($('preview').querySelector('h3').textContent,'标题 1');
+const title=$('edit-title');title.value='编辑后的标题';title.dispatchEvent(new dom.window.Event('input'));const body=$('edit-points');body.value='编辑后的要点';body.dispatchEvent(new dom.window.Event('input'));assert.equal($('preview').querySelector('h3').textContent,'编辑后的标题');assert.equal($('preview').querySelector('li').textContent,'编辑后的要点');$('next').click();assert.equal($('edit-title').value,'标题 2');$('prev').click();assert.equal($('edit-title').value,'编辑后的标题');
+fail=true;submit();await new Promise(r=>setTimeout(r,20));assert.equal(calls,2);assert.match($('status').textContent,/默认模型不可用/);assert.equal($('edit-title').value,'编辑后的标题');
 const deck=makeDeck([{title:'编辑后的标题',points:['编辑后的要点']}]);await writeFile(new URL('./fixed-test.pptx',import.meta.url),await deck.write({outputType:'nodebuffer'}));
 console.log('PASS: empty input, fixture generation, editing and failure preserve content; fixed PPTX written');
