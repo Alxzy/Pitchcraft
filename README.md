@@ -1,0 +1,28 @@
+# Pitchcraft
+
+Anna App 原型：把主题、受众、用途、页数和补充材料交给 Anna AI，生成可逐页修改的演示初稿，使用 PptxGenJS 导出带文本框的 PPTX。目标用户是制作工作汇报、项目介绍和课程分享初稿的人。
+
+**当前状态：未发布，尚未完成验收。** Anna staging 草稿上传返回 `403 Verified developer required`；实际模型、沙箱下载、PowerPoint 打开及公开入口尚未验证。`pitchcraft` 是本地拟用 slug，不是已发布的 slug。
+
+## 开发
+
+需要 Node 22+、Python 3、uv 和 Anna CLI。安装依赖 `npm ci`；执行 `npm run build` 生成 `bundle/app.js`；执行 `anna-app validate --strict` 校验。`anna-app dev --no-llm` 启动不调用模型的本地环境。正式调用使用官方设备流程 `anna-app login --host https://staging.anna.partners`，随后 `anna-app dev`；令牌由 CLI 保存在用户配置目录，不要加入仓库。App 不需要其他 API key。
+
+`npm test` 运行固定数据测试：验证空输入、模拟生成、编辑和模拟失败保留内容，并检查生成 PPTX 的文本 XML。固定数据只在测试中使用。真正运行通过 `anna.llm.complete` 调用宿主模型；每次生成恰好一次请求，无自动重试，最大输出 3000 tokens，检测截断并提示用户。
+
+## 部署
+
+先在 staging Developer 页面开通开发者权限。运行 `anna-app apps push --no-bundled-executas --account https://staging.anna.partners` 上传工作草稿；按照平台流程验证草稿、cut 版本、提交审核，批准后发布并确认 `PUBLISHED`。这些步骤截至目前均未完成。参考 [官方 App 文档](https://github.com/Anna-Partners/anna-developer-docs/blob/main/docs/apps/app-intro.md)。
+
+## 额度与测试记录
+
+官方文档说明调用消耗使用者的 CU，响应 `_meta.quotaConsumed` 可报告本次消耗。文本模型价格、初始余额与当前余额：未知。2026-12-01 截至本记录，真实模型调用 0 次、消耗 0 CU；本地 fixture 测试不调用模型。真实测试应先记录余额，执行一次 5 页短主题测试，记录调用前后余额及响应消耗；失败或额度不足时不要自动重试。
+
+## 验收与限制
+
+- 官方 `validate --strict`：通过。
+- 固定数据：空输入、生成、编辑、失败保留内容通过；PPTX ZIP 与可编辑文本 XML 检查通过。
+- 实际 Anna AI 生成、运行时失败反馈、完整用户流程：未验证。
+- PPTX 在 PowerPoint 打开、与屏幕内容对照、在 staging 沙箱下载：未验证。沙箱下载若受限，需基于平台实际支持的文件接口实现替代交付；目前不宣称有可用替代。
+- 目前仅提供一种文本排版；不支持图片、历史记录和协作。长文本可能缩小字体，用户需检查版面。补充材料会发送到用户的 Anna 模型，请勿输入不愿提交的数据。
+- GitHub 地址：尚无。staging 发布 name/slug：尚无。

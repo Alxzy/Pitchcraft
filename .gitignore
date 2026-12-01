@@ -1,0 +1,7 @@
+node_modules/
+.anna/
+test/app-test.mjs
+test/fixed-test.pptx
+src-test.tmp.js
+*.log
+.env*
