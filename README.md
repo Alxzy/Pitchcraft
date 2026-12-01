@@ -2,8 +2,6 @@
 
 Pitchcraft 是一个基于 Anna 的 AI 演示文稿应用。输入主题和背景信息，即可生成演示初稿，逐页预览、修改并导出为可编辑的 PowerPoint 文件。
 
-![Pitchcraft 幻灯片预览](docs/preview.svg)
-
 ## 功能
 
 - 根据主题、受众、用途、页数和补充材料生成演示内容。
