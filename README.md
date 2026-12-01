@@ -2,7 +2,7 @@
 
 Anna App 原型：把主题、受众、用途、页数和补充材料交给 Anna AI，生成可逐页修改的演示初稿，使用 PptxGenJS 导出带文本框的 PPTX。目标用户是制作工作汇报、项目介绍和课程分享初稿的人。
 
-**当前状态：未发布，尚未完成验收。** Anna staging 草稿上传返回 `403 Verified developer required`；实际模型、沙箱下载、PowerPoint 打开及公开入口尚未验证。`pitchcraft` 是本地拟用 slug，不是已发布的 slug。
+**当前状态：未发布，尚未完成验收。** Anna staging 工作草稿已上传（`Pitchcraft` / `pitchcraft`，developer handle `@alxzy`，app id 323，草稿修订 1）；实际模型、沙箱下载、PowerPoint 打开及公开入口尚未验证。这些是草稿信息，不是已发布信息。
 
 ## 开发
 
@@ -12,7 +12,7 @@ Anna App 原型：把主题、受众、用途、页数和补充材料交给 Anna
 
 ## 部署
 
-先在 staging Developer 页面开通开发者权限。运行 `anna-app apps push --no-bundled-executas --account https://staging.anna.partners` 上传工作草稿；按照平台流程验证草稿、cut 版本、提交审核，批准后发布并确认 `PUBLISHED`。这些步骤截至目前均未完成。参考 [官方 App 文档](https://github.com/Anna-Partners/anna-developer-docs/blob/main/docs/apps/app-intro.md)。
+先在 staging Developer 页面开通开发者权限。运行 `anna-app apps push --no-bundled-executas --account https://staging.anna.partners` 上传工作草稿；按照平台流程验证草稿、cut 版本、提交审核，批准后发布并确认 `PUBLISHED`。工作草稿已上传；其余步骤截至目前均未完成。参考 [官方 App 文档](https://github.com/Anna-Partners/anna-developer-docs/blob/main/docs/apps/app-intro.md)。
 
 ## 额度与测试记录
 
@@ -26,4 +26,4 @@ Anna App 原型：把主题、受众、用途、页数和补充材料交给 Anna
 - PPTX 在 PowerPoint 打开、与屏幕内容对照、在 staging 沙箱下载：未验证。沙箱下载若受限，需基于平台实际支持的文件接口实现替代交付；目前不宣称有可用替代。
 - 目前仅提供一种文本排版；不支持图片、历史记录和协作。长文本可能缩小字体，用户需检查版面。补充材料会发送到用户的 Anna 模型，请勿输入不愿提交的数据。
 - 依赖审计：2026-12-01 审计发现 PptxGenJS 的传递依赖 `image-size` 存在两个高危拒绝服务漏洞，已覆盖到 2.3.0；安装审计报告 0 个漏洞，固定文本导出测试通过。覆盖跨主版本，图片路径未测试，本应用不支持图片。
-- GitHub 地址：尚无。staging 发布 name/slug：尚无。
+- GitHub 目标地址：https://github.com/Alxzy/Pitchcraft；本机认证账号没有推送权限，仓库尚未上传。staging 发布 name/slug：尚无。
