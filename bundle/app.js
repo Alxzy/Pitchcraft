@@ -7814,7 +7814,9 @@ $("form").addEventListener("submit", async (e) => {
     const used = reply._meta?.quotaConsumed;
     status(`\u5DF2\u751F\u6210 ${slides.length} \u9875\u3002\u53EF\u76F4\u63A5\u4FEE\u6539\u6807\u9898\u548C\u6BCF\u884C\u8981\u70B9\u3002${used != null ? "\u672C\u6B21\u6D88\u8017\uFF1A" + used + " CU\u3002" : ""}`);
   } catch (err) {
-    status("\u751F\u6210\u5931\u8D25\uFF1A" + (err.message || "\u8BF7\u68C0\u67E5\u8FDE\u63A5\u6216\u989D\u5EA6") + "\u3002\u8BF7\u68C0\u67E5\u540E\u70B9\u51FB\u6309\u94AE\u91CD\u8BD5\uFF1B\u5DF2\u6709\u5185\u5BB9\u4F1A\u4FDD\u7559\u3002", true);
+    const message = String(err?.message || "");
+    const detail = /ModelNotFound|no longer available|model.*not.found/i.test(message) ? "\u5F53\u524D\u9ED8\u8BA4\u6A21\u578B\u4E0D\u53EF\u7528\uFF0C\u8BF7\u5728 Anna \u8BBE\u7F6E\u4E2D\u66F4\u6362\u53EF\u7528\u7684\u6587\u672C\u6A21\u578B" : /quota|balance|额度/i.test(message) ? "\u989D\u5EA6\u4E0D\u8DB3\u6216\u5DF2\u8FBE\u5230\u4F7F\u7528\u9650\u5236\uFF0C\u8BF7\u68C0\u67E5 Anna \u8D26\u6237\u4F59\u989D" : "\u8FDE\u63A5\u6216\u6A21\u578B\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5";
+    status("\u751F\u6210\u5931\u8D25\uFF1A" + detail + "\u3002\u5DF2\u6709\u5185\u5BB9\u4F1A\u4FDD\u7559\u3002", true);
   } finally {
     button.disabled = false;
     button.textContent = "\u91CD\u65B0\u751F\u6210\u6F14\u793A \u2192";
