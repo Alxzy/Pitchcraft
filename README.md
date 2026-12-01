@@ -26,4 +26,4 @@ Anna App 原型：把主题、受众、用途、页数和补充材料交给 Anna
 - PPTX 在 PowerPoint 打开、与屏幕内容对照、在 staging 沙箱下载：未验证。沙箱下载若受限，需基于平台实际支持的文件接口实现替代交付；目前不宣称有可用替代。
 - 目前仅提供一种文本排版；不支持图片、历史记录和协作。长文本可能缩小字体，用户需检查版面。补充材料会发送到用户的 Anna 模型，请勿输入不愿提交的数据。
 - 依赖审计：2026-12-01 审计发现 PptxGenJS 的传递依赖 `image-size` 存在两个高危拒绝服务漏洞，已覆盖到 2.3.0；安装审计报告 0 个漏洞，固定文本导出测试通过。覆盖跨主版本，图片路径未测试，本应用不支持图片。
-- GitHub 目标地址：https://github.com/Alxzy/Pitchcraft；本机认证账号没有推送权限，仓库尚未上传。staging 发布 name/slug：尚无。
+- GitHub 仓库：https://github.com/Alxzy/Pitchcraft。staging 发布 name/slug：尚无。
